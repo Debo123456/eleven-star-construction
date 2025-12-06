@@ -12,6 +12,11 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      fontFamily: {
+        sans: ['var(--font-inter)'],
+        poppins: ['var(--font-poppins)'],
+        barlow: ['var(--font-barlow)'],
+      },
     },
   },
   plugins: [],
