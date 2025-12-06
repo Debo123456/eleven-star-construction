@@ -79,7 +79,7 @@ function ServiceCard({ service, serviceIndex }: { service: typeof sectors[0]['se
           }
         }}
       >
-        <div className="flex items-start p-8">
+        <div className="flex items-start p-8 md:p-10">
           {/* Consistent icon style - rounded circle with thin line icon */}
           <div className="flex-shrink-0 w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center transition-all duration-500 group-hover:bg-brand-green/10 group-hover:scale-110">
             <service.icon className="w-8 h-8 text-gray-700 transition-all duration-500 group-hover:text-brand-green" strokeWidth={1.5} />
@@ -121,7 +121,7 @@ function ServiceCard({ service, serviceIndex }: { service: typeof sectors[0]['se
 
 export default function SectionSectors() {
   return (
-    <section className="py-20 md:py-28 bg-[#F8F9FB] relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-[#F8F9FB] relative overflow-hidden">
       {/* Micro-brand pattern overlay */}
       <div className="absolute inset-0 bg-construction-grid opacity-100 pointer-events-none" />
       

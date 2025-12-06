@@ -9,7 +9,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <div className="w-full h-px bg-slate-200/70"></div>
       <SectionGlance />
       <div className="w-full h-px bg-slate-200/70"></div>
       <SectionFeaturedProjects />

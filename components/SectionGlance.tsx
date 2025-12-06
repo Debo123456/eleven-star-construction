@@ -6,9 +6,9 @@ import { motion } from "framer-motion"
 
 export default function SectionGlance() {
   return (
-    <section className="py-20 md:py-28 bg-white relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-white relative overflow-hidden">
       {/* Micro-brand pattern overlay */}
-      <div className="absolute inset-0 bg-construction-grid opacity-100 pointer-events-none" />
+      <div className="absolute inset-0 bg-construction-grid opacity-30 pointer-events-none z-[1]" />
       
       <div className="max-w-6xl mx-auto px-6 md:px-8 relative z-10">
         <motion.div 
@@ -72,14 +72,14 @@ export default function SectionGlance() {
               className="h-full"
             >
               <Card className="h-full flex flex-col group transform transition-all duration-300 hover:scale-[1.02] bg-white shadow-md shadow-black/5 hover:shadow-lg hover:shadow-black/10 border-0">
-                <CardHeader className="text-center">
+                <CardHeader className="text-center !p-8 md:!p-10">
                   {/* Larger icon - visual focus */}
                   <div className="w-24 h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-brand-green/10 transition-colors duration-300">
                     <item.icon className="w-12 h-12 text-gray-700 group-hover:text-brand-green transition-colors duration-300" strokeWidth={1.5} />
                   </div>
                   <CardTitle className="text-xl font-semibold text-gray-900 mb-2">{item.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-col flex-grow">
+                <CardContent className="flex flex-col flex-grow !p-8 md:!p-10 !pt-0">
                   {/* Content area grows to fill space */}
                   <ul className="space-y-3 text-left flex-grow mb-6">
                     {item.points.map((point, idx) => (

@@ -46,7 +46,7 @@ const featuredProjects: Project[] = [
 
 export default function SectionFeaturedProjects() {
   return (
-    <section className="py-20 md:py-28 bg-[#F8F9FB] relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-[#F8F9FB] relative overflow-hidden">
       {/* Subtle pattern overlay */}
       <div className="absolute inset-0 bg-construction-grid opacity-50 pointer-events-none" />
       
@@ -56,7 +56,7 @@ export default function SectionFeaturedProjects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900 leading-tight uppercase tracking-premium">
             <span className="inline-block relative pb-3">
@@ -99,7 +99,7 @@ export default function SectionFeaturedProjects() {
                 </div>
 
                 {/* Project Info - Flex grow to fill space */}
-                <div className="p-6 flex flex-col flex-grow">
+                <div className="p-8 md:p-10 flex flex-col flex-grow">
                   <h3 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-brand-green transition-colors duration-300">
                     {project.title}
                   </h3>

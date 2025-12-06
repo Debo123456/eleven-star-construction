@@ -27,7 +27,7 @@ export default function SectionWhy() {
   ]
 
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-b from-[#0D1117] to-[#0B0F14] relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-gradient-to-b from-[#0D1117] to-[#0B0F14] relative overflow-hidden">
       {/* Subtle construction pattern */}
       <div className="absolute inset-0 bg-construction-grid opacity-20 pointer-events-none" />
       
@@ -62,7 +62,7 @@ export default function SectionWhy() {
               className="h-full"
             >
               {/* Card with subtle border - no dark background */}
-              <div className="h-full flex flex-col group p-6 rounded-xl transition-all duration-300 border border-gray-700/50 hover:border-emerald-400/40 hover:bg-white/2">
+              <div className="h-full flex flex-col group p-8 md:p-10 rounded-xl transition-all duration-300 border border-gray-700/50 hover:border-emerald-400/40 hover:bg-white/2">
                 {/* Consistent icon style - rounded circle with thin line icon */}
                 <div className="w-16 h-16 mb-4 bg-emerald-400/10 rounded-full flex items-center justify-center group-hover:scale-105 group-hover:bg-emerald-400/20 transition-all duration-300 flex-shrink-0">
                   <feature.icon className="w-8 h-8 text-emerald-400" strokeWidth={1.5} />

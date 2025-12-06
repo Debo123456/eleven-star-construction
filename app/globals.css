@@ -129,6 +129,12 @@
     font-family: var(--font-poppins), sans-serif;
     font-weight: 700;
   }
+  
+  .hero-title {
+    font-family: var(--font-barlow), sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Cloudinary Upload Widget - ensure it appears above all dialogs */
@@ -178,3 +184,4 @@ body.admin-page > main {
   padding-top: 0 !important;
   margin-top: 0 !important;
 }
+

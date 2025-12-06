@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ReactNode } from "react"
 import Footer from "@/components/Footer"
 import CookieBanner from "@/components/CookieBanner" // If needed
-import { Inter, Poppins } from "next/font/google"
+import { Inter, Poppins, Barlow } from "next/font/google"
 import Schema from "./schema"
 import Analytics from "./analytics"
 import QuoteButton from "@/components/QuoteButton"
@@ -20,6 +20,12 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-poppins'
+})
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ['500', '600', '700', '800', '900'],
+  variable: '--font-barlow'
 })
 
 export const metadata: Metadata = {
@@ -40,7 +46,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${poppins.variable} ${inter.className}`}>
+      <body className={`${inter.variable} ${poppins.variable} ${barlow.variable} ${inter.className}`}>
         <Analytics />
         <Schema />
         <Header />
