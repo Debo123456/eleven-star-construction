@@ -21,14 +21,12 @@ export async function POST(request: Request) {
     const body = await request.json()
     const { name, email, phone, service, projectDetails } = body
 
+    // Split email addresses and send to all as primary recipients
     const emailAddresses = process.env.SALES_TEAM_EMAIL!.split(',').map(email => email.trim())
-    const primaryEmail = emailAddresses[0]
-    const ccEmails = emailAddresses.slice(1)
 
     const emailData = {
       from: process.env.FROM_EMAIL!, // Your verified sender email
-      to: primaryEmail, // Primary recipient
-      cc: ccEmails.length > 0 ? ccEmails : undefined, // CC recipients if any
+      to: emailAddresses, // All recipients
       subject: `New Contact Form Submission from ${name}`,
       html: `
         <h2>New Contact Form Submission</h2>
