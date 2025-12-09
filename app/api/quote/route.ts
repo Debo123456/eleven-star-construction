@@ -1,20 +1,19 @@
 import { NextResponse } from 'next/server'
-import sgMail from '@sendgrid/mail'
+import { Resend } from 'resend'
 
-// Initialize SendGrid with your API key
-sgMail.setApiKey(process.env.SENDGRID_API_KEY!)
+// Initialize Resend with your API key
+const resend = new Resend(process.env.RESEND_API_KEY!)
 
 export async function POST(request: Request) {
   try {
-    
     // Verify environment variables are set
-    if (!process.env.SENDGRID_API_KEY || !process.env.SALES_TEAM_EMAIL || !process.env.FROM_EMAIL) {
+    if (!process.env.RESEND_API_KEY || !process.env.SALES_TEAM_EMAIL || !process.env.FROM_EMAIL) {
       throw new Error('Missing required environment variables')
     }
 
     console.log("Environment variables present:", {
-      apiKey: !!process.env.SENDGRID_API_KEY,
-      apiKeyLength: process.env.SENDGRID_API_KEY?.length,
+      apiKey: !!process.env.RESEND_API_KEY,
+      apiKeyLength: process.env.RESEND_API_KEY?.length,
       salesEmail: process.env.SALES_TEAM_EMAIL,
       fromEmail: process.env.FROM_EMAIL
     });
@@ -22,22 +21,15 @@ export async function POST(request: Request) {
     const body = await request.json()
     const { name, email, phone, service, projectDetails } = body
 
-    const emailAddresses = process.env.SALES_TEAM_EMAIL!.split(',').map(email => email.trim());
-    const primaryEmail = emailAddresses[0];
-    const ccEmails = emailAddresses.slice(1);
+    const emailAddresses = process.env.SALES_TEAM_EMAIL!.split(',').map(email => email.trim())
+    const primaryEmail = emailAddresses[0]
+    const ccEmails = emailAddresses.slice(1)
 
-    const msg = {
+    const emailData = {
+      from: process.env.FROM_EMAIL!, // Your verified sender email
       to: primaryEmail, // Primary recipient
       cc: ccEmails.length > 0 ? ccEmails : undefined, // CC recipients if any
-      from: process.env.FROM_EMAIL!, // Your verified sender email
       subject: `New Quote Request from ${name} - ${service}`,
-      text: `
-        Name: ${name}
-        Email: ${email}
-        Phone: ${phone}
-        Service Requested: ${service}
-        Project Details: ${projectDetails}
-      `,
       html: `
         <h2>New Quote Request</h2>
         <p><strong>Name:</strong> ${name}</p>
@@ -49,27 +41,17 @@ export async function POST(request: Request) {
       `,
     }
 
-    const response = await sgMail.send(msg)
-    console.log(response);
-    console.log('SendGrid Response:', response[0].statusCode)
+    const { data, error } = await resend.emails.send(emailData)
     
-    if (response[0].statusCode !== 202) {
-      throw new Error(`SendGrid returned status code ${response[0].statusCode}`)
+    if (error) {
+      console.error('Resend Error:', error)
+      throw new Error(`Resend API error: ${error.message}`)
     }
 
-    return NextResponse.json({ success: true })
+    console.log('Resend Response:', data)
+    return NextResponse.json({ success: true, data })
   } catch (error: unknown) {
-    type SendGridError = { response?: { body?: unknown } };
-    if (
-      typeof error === 'object' &&
-      error !== null &&
-      'response' in error
-    ) {
-      const sgError = error as SendGridError;
-      console.error("Error sending email:", sgError.response?.body || error);
-    } else {
-      console.error("Error sending email:", error);
-    }
+    console.error("Error sending email:", error)
     // Return more detailed error information
     return NextResponse.json(
       { 
