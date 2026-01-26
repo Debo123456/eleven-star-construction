@@ -5,10 +5,11 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
-import { X, Plus, Trash2, Cloud, AlertCircle } from 'lucide-react'
+import { X, Plus, Trash2, Cloud, AlertCircle, FolderOpen } from 'lucide-react'
 import { CldUploadWidget } from 'next-cloudinary'
 import type { CloudinaryUploadWidgetResults } from '@cloudinary-util/types'
 import CloudinaryImage from '@/components/CloudinaryImage'
+import CloudinaryImageBrowser from '@/components/CloudinaryImageBrowser'
 import { isCloudinaryEnabled } from '@/lib/cloudinary'
 import Image from 'next/image'
 
@@ -49,6 +50,7 @@ export default function ProjectForm({ project, onSubmit, onCancel }: ProjectForm
     images: project?.images || []
   })
   
+  const [isBrowserOpen, setIsBrowserOpen] = useState(false)
   const cloudinaryEnabled = isCloudinaryEnabled()
 
   const handleInputChange = (field: string, value: string) => {
@@ -98,6 +100,14 @@ export default function ProjectForm({ project, onSubmit, onCancel }: ProjectForm
       }
     }
   }, [])
+
+  // Handle images selected from browser
+  const handleBrowserSelect = (publicIds: string[]) => {
+    setFormData(prev => ({
+      ...prev,
+      images: [...prev.images, ...publicIds]
+    }))
+  }
 
   const removeImage = (index: number) => {
     const newImages = formData.images.filter((_, i) => i !== index)
@@ -239,69 +249,98 @@ export default function ProjectForm({ project, onSubmit, onCancel }: ProjectForm
           Project Images
         </label>
         
-        {/* Cloudinary Upload Widget */}
+        {/* Cloudinary Options */}
         {cloudinaryEnabled ? (
-          <CldUploadWidget
-            uploadPreset={process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || 'ml_default'}
-            options={{
-              sources: ['local', 'url', 'camera'],
-              multiple: true,
-              folder: 'eleven-star/projects',
-              clientAllowedFormats: ['png', 'jpeg', 'jpg', 'webp'],
-              maxFileSize: 10000000, // 10MB
-              // Use inline mode to avoid z-index issues with dialogs
-              showAdvancedOptions: false,
-              singleUploadAutoClose: false,
-              styles: {
-                palette: {
-                  window: "#FFFFFF",
-                  windowBorder: "#90A0B3",
-                  tabIcon: "#00A651",
-                  menuIcons: "#5A616A",
-                  textDark: "#000000",
-                  textLight: "#FFFFFF",
-                  link: "#00A651",
-                  action: "#00A651",
-                  inactiveTabIcon: "#0E2F5A",
-                  error: "#F44235",
-                  inProgress: "#00A651",
-                  complete: "#20B832",
-                  sourceBg: "#E4EBF1"
-                },
-                frame: {
-                  background: "rgba(0,0,0,0.8)"
+          <div className="space-y-3">
+            {/* Upload Widget */}
+            <CldUploadWidget
+              uploadPreset={process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || 'ml_default'}
+              options={{
+                sources: ['local', 'url', 'camera'],
+                multiple: true,
+                folder: 'eleven-star/projects',
+                clientAllowedFormats: ['png', 'jpeg', 'jpg', 'webp'],
+                maxFileSize: 10000000, // 10MB
+                showAdvancedOptions: false,
+                singleUploadAutoClose: false,
+                styles: {
+                  palette: {
+                    window: "#FFFFFF",
+                    windowBorder: "#90A0B3",
+                    tabIcon: "#00A651",
+                    menuIcons: "#5A616A",
+                    textDark: "#000000",
+                    textLight: "#FFFFFF",
+                    link: "#00A651",
+                    action: "#00A651",
+                    inactiveTabIcon: "#0E2F5A",
+                    error: "#F44235",
+                    inProgress: "#00A651",
+                    complete: "#20B832",
+                    sourceBg: "#E4EBF1"
+                  },
+                  frame: {
+                    background: "rgba(0,0,0,0.8)"
+                  }
                 }
-              }
-            }}
-            onSuccess={handleCloudinaryUpload}
-            onOpen={() => {
-              // Add class to body to increase z-index of Cloudinary widget
-              document.body.classList.add('cloudinary-widget-open')
-            }}
-            onClose={() => {
-              document.body.classList.remove('cloudinary-widget-open')
-            }}
-          >
-            {({ open }) => (
-              <div 
-                onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  open()
-                }}
-                className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-brand-green hover:bg-gray-50 transition-colors"
-              >
-                <Cloud className="h-12 w-12 text-brand-green mx-auto mb-4" />
-                <p className="text-gray-600 mb-2 font-medium">
-                  Click to upload images to Cloudinary
+              }}
+              onSuccess={handleCloudinaryUpload}
+              onOpen={() => {
+                document.body.classList.add('cloudinary-widget-open')
+              }}
+              onClose={() => {
+                document.body.classList.remove('cloudinary-widget-open')
+              }}
+            >
+              {({ open }) => (
+                <div 
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    open()
+                  }}
+                  className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-brand-green hover:bg-gray-50 transition-colors"
+                >
+                  <Cloud className="h-12 w-12 text-brand-green mx-auto mb-4" />
+                  <p className="text-gray-600 mb-2 font-medium">
+                    Upload New Images
+                  </p>
+                  <p className="text-sm text-gray-500">PNG, JPG, WEBP up to 10MB each</p>
+                  <p className="text-xs text-emerald-600 mt-2">
+                    ✓ Upload directly to Cloudinary
+                  </p>
+                </div>
+              )}
+            </CldUploadWidget>
+
+            {/* Divider */}
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300"></div>
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white text-gray-500">OR</span>
+              </div>
+            </div>
+
+            {/* Browse Existing Images Button */}
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setIsBrowserOpen(true)}
+              className="w-full h-auto py-6 border-2 border-dashed border-gray-300 hover:border-brand-green hover:bg-gray-50 transition-colors"
+            >
+              <div className="flex flex-col items-center">
+                <FolderOpen className="h-12 w-12 text-blue-600 mb-2" />
+                <p className="text-gray-700 font-medium mb-1">
+                  Browse Existing Images
                 </p>
-                <p className="text-sm text-gray-500">PNG, JPG, WEBP up to 10MB each</p>
-                <p className="text-xs text-emerald-600 mt-2">
-                  ✓ Images stored securely in the cloud
+                <p className="text-sm text-gray-500">
+                  Select from previously uploaded images
                 </p>
               </div>
-            )}
-          </CldUploadWidget>
+            </Button>
+          </div>
         ) : (
           <div className="border-2 border-dashed border-amber-300 bg-amber-50 rounded-lg p-6 text-center">
             <AlertCircle className="h-12 w-12 text-amber-500 mx-auto mb-4" />
@@ -376,6 +415,15 @@ export default function ProjectForm({ project, onSubmit, onCancel }: ProjectForm
           {project ? 'Update Project' : 'Create Project'}
         </Button>
       </div>
+
+      {/* Image Browser Modal */}
+      <CloudinaryImageBrowser
+        isOpen={isBrowserOpen}
+        onClose={() => setIsBrowserOpen(false)}
+        onSelectImages={handleBrowserSelect}
+        selectedImages={formData.images}
+        multiSelect={true}
+      />
     </form>
   )
 }

@@ -102,5 +102,28 @@
     ],
     "createdAt": "2024-01-01T00:00:00.000Z",
     "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "modern-multi-unit-apartment-building",
+    "title": "Modern Multi-Unit Apartment Building",
+    "category": "Commercial Construction",
+    "description": "A thoughtfully designed modern apartment development offering elegant architecture, a welcoming reception space, and a resort-style pool, crafted to meet today’s standards for quality and comfort.",
+    "completion": "2026",
+    "details": [
+      "Modern architectural design",
+      "Swimming pool",
+      "Secure building access"
+    ],
+    "images": [
+      "eleven-star/projects/updgj9xy9qdsf8qbbt5p",
+      "eleven-star/projects/t1ucoodkiapkbu3sy4gv",
+      "eleven-star/projects/b9zd3h9qdcqs7rvamslw",
+      "eleven-star/projects/uo7xaygp91w0ouinbxpi",
+      "eleven-star/projects/i7j6xtthdfxnwdmsm0j8",
+      "eleven-star/projects/l7jiz9nvn5kagzu83gyq",
+      "eleven-star/projects/ztxokdpm1ulwz1znoaeq"
+    ],
+    "createdAt": "2026-01-24T01:32:52.444Z",
+    "updatedAt": "2026-01-24T01:32:52.444Z"
   }
 ]
