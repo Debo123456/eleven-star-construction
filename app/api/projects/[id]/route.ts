@@ -148,7 +148,14 @@ export async function PUT(
     }
 
     projects[projectIndex] = updatedProject
-    await writeProjectsToJSON(projects)
+    
+    // Try to write to JSON file, but don't fail if it's read-only (production)
+    try {
+      await writeProjectsToJSON(projects)
+    } catch (writeError) {
+      console.warn('Failed to write to projects.json (likely read-only filesystem):', writeError)
+      // Continue anyway - the project was updated in Supabase or will be served from there
+    }
 
     return NextResponse.json(updatedProject)
   } catch (error) {
@@ -194,7 +201,14 @@ export async function DELETE(
     }
 
     projects.splice(projectIndex, 1)
-    await writeProjectsToJSON(projects)
+    
+    // Try to write to JSON file, but don't fail if it's read-only (production)
+    try {
+      await writeProjectsToJSON(projects)
+    } catch (writeError) {
+      console.warn('Failed to write to projects.json (likely read-only filesystem):', writeError)
+      // Continue anyway - the project was deleted in Supabase or will be served from there
+    }
 
     return NextResponse.json({ message: 'Project deleted successfully' })
   } catch (err) {

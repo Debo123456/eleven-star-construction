@@ -127,7 +127,14 @@ export async function POST(request: NextRequest) {
     }
 
     projects.push(newProject)
-    await writeProjectsToJSON(projects)
+    
+    // Try to write to JSON file, but don't fail if it's read-only (production)
+    try {
+      await writeProjectsToJSON(projects)
+    } catch (writeError) {
+      console.warn('Failed to write to projects.json (likely read-only filesystem):', writeError)
+      // Continue anyway - the project was created in Supabase or will be served from there
+    }
 
     return NextResponse.json(newProject, { status: 201 })
   } catch (err) {
