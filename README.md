@@ -47,3 +47,7 @@ Required environment variables:
 - `SENDGRID_API_KEY`: Your SendGrid API key
 - `SALES_TEAM_EMAIL`: Email address where quote requests will be sent
 - `FROM_EMAIL`: Verified sender email address in SendGrid
+
+Optional analytics (each tracker is only loaded when its ID is set):
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: Google Analytics 4 measurement ID (`G-…`)
+- `NEXT_PUBLIC_CLARITY_PROJECT_ID`: Microsoft Clarity project ID
