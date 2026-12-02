@@ -22,13 +22,14 @@ type FormData = z.infer<typeof formSchema>
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
-  // form_start fires once per page view, on the first field focus.
+  // lead_form_start fires on the first real edit of the form, and again after
+  // a successful send if the visitor starts a second message.
   const formStarted = useRef(false)
 
-  const handleFormFocus = () => {
+  const handleFormEdit = () => {
     if (formStarted.current) return
     formStarted.current = true
-    trackEvent("form_start", { form_name: "contact" })
+    trackEvent("lead_form_start", { form_name: "contact" })
   }
 
   const {
@@ -56,6 +57,7 @@ export default function ContactPage() {
       trackEvent("generate_lead", { form_name: "contact", service: data.service })
       toast.success("Message sent successfully!")
       reset()
+      formStarted.current = false
     } catch (error) {
       console.error("Submission error:", error)
       toast.error("Failed to send message. Please try again.")
@@ -226,7 +228,7 @@ export default function ContactPage() {
             {/* Updated Contact Form */}
             <div className="bg-white p-8 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.05)]">
               <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900 leading-tight">Tell Us About Your Project</h2>
-              <form onSubmit={handleSubmit(onSubmit)} onFocus={handleFormFocus} className="space-y-6">
+              <form onSubmit={handleSubmit(onSubmit)} onChange={handleFormEdit} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                     Full Name *

@@ -36,7 +36,8 @@ export default function QuoteButton({
 }) {
   const [open, setOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  // form_start fires once per opening of the dialog, on the first field focus.
+  // lead_form_start fires once per opening of the dialog, on the first real
+  // edit. Not on focus: the dialog auto-focuses the first field when it opens.
   const formStarted = useRef(false)
 
   const {
@@ -56,10 +57,10 @@ export default function QuoteButton({
     if (!open) formStarted.current = false
   }, [open])
 
-  const handleFormFocus = () => {
+  const handleFormEdit = () => {
     if (formStarted.current) return
     formStarted.current = true
-    trackEvent("form_start", { form_name: "quote" })
+    trackEvent("lead_form_start", { form_name: "quote" })
   }
 
   useEffect(() => {
@@ -120,7 +121,7 @@ export default function QuoteButton({
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit(onSubmit)} onFocus={handleFormFocus} className="space-y-4">
+          <form onSubmit={handleSubmit(onSubmit)} onChange={handleFormEdit} className="space-y-4">
             <div>
               <Input
                 placeholder="Your Name"
