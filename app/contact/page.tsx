@@ -86,7 +86,7 @@ export default function ContactPage() {
             Contact Us
           </h1>
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed">
-            Partner with Eleven Star Construction for your next infrastructure project
+            Planning a home, business or infrastructure project? Tell us about it and our team will get back to you.
           </p>
         </motion.div>
       </section>
@@ -124,7 +124,13 @@ export default function ContactPage() {
                   <Phone className="w-7 h-7 text-brand-green flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                   <div>
                     <h3 className="font-semibold mb-1 text-gray-900">Phone</h3>
-                    <p className="text-gray-600">(876) 781-4420</p>
+                    <a
+                      href="tel:+18767814420"
+                      className="text-gray-600 hover:text-brand-green underline-offset-4 hover:underline transition-colors"
+                      aria-label="Call us at (876) 781-4420"
+                    >
+                      (876) 781-4420
+                    </a>
                   </div>
                 </div>
 
@@ -132,7 +138,13 @@ export default function ContactPage() {
                   <Mail className="w-7 h-7 text-brand-green flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                   <div>
                     <h3 className="font-semibold mb-1 text-gray-900">Email</h3>
-                    <p className="text-gray-600">elevenstarconstruction@gmail.com</p>
+                    <a
+                      href="mailto:elevenstarconstruction@gmail.com"
+                      className="text-gray-600 hover:text-brand-green underline-offset-4 hover:underline transition-colors break-all"
+                      aria-label="Email elevenstarconstruction@gmail.com"
+                    >
+                      elevenstarconstruction@gmail.com
+                    </a>
                   </div>
                 </div>
 
@@ -203,7 +215,7 @@ export default function ContactPage() {
 
             {/* Updated Contact Form */}
             <div className="bg-white p-8 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.05)]">
-              <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900 leading-tight">Send Us a Message</h2>
+              <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900 leading-tight">Tell Us About Your Project</h2>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
