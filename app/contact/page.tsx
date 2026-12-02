@@ -5,7 +5,8 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { Toaster, toast } from 'sonner'
-import { useState } from "react"
+import { useState, useRef } from "react"
+import { trackEvent } from "@/lib/analytics"
 import CloudinaryImage from "@/components/CloudinaryImage"
 import { motion } from "framer-motion"
 
@@ -21,6 +22,14 @@ type FormData = z.infer<typeof formSchema>
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // form_start fires once per page view, on the first field focus.
+  const formStarted = useRef(false)
+
+  const handleFormFocus = () => {
+    if (formStarted.current) return
+    formStarted.current = true
+    trackEvent("form_start", { form_name: "contact" })
+  }
 
   const {
     register,
@@ -44,6 +53,7 @@ export default function ContactPage() {
 
       if (!response.ok) throw new Error("Failed to submit message")
 
+      trackEvent("generate_lead", { form_name: "contact", service: data.service })
       toast.success("Message sent successfully!")
       reset()
     } catch (error) {
@@ -216,7 +226,7 @@ export default function ContactPage() {
             {/* Updated Contact Form */}
             <div className="bg-white p-8 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.05)]">
               <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900 leading-tight">Tell Us About Your Project</h2>
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={handleSubmit(onSubmit)} onFocus={handleFormFocus} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
                     Full Name *

@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
+import { trackEvent } from "@/lib/analytics"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
@@ -35,6 +36,8 @@ export default function QuoteButton({
 }) {
   const [open, setOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // form_start fires once per opening of the dialog, on the first field focus.
+  const formStarted = useRef(false)
 
   const {
     register,
@@ -48,6 +51,16 @@ export default function QuoteButton({
       service: initialService || ""
     }
   })
+
+  useEffect(() => {
+    if (!open) formStarted.current = false
+  }, [open])
+
+  const handleFormFocus = () => {
+    if (formStarted.current) return
+    formStarted.current = true
+    trackEvent("form_start", { form_name: "quote" })
+  }
 
   useEffect(() => {
     if (open && initialService) {
@@ -68,6 +81,7 @@ export default function QuoteButton({
       console.log(response);
       if (!response.ok) throw new Error("Failed to submit quote request")
 
+      trackEvent("generate_lead", { form_name: "quote", service: data.service })
       toast.success("Quote request submitted successfully!")
       reset()
       setOpen(false)
@@ -106,7 +120,7 @@ export default function QuoteButton({
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={handleSubmit(onSubmit)} onFocus={handleFormFocus} className="space-y-4">
             <div>
               <Input
                 placeholder="Your Name"
