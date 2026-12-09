@@ -80,8 +80,8 @@ function ServiceCard({ service }: { service: typeof services[0]['services'][0] }
           <p className="text-gray-600 text-left font-light leading-relaxed mb-4 flex-grow min-h-[120px]">
             {service.description}
           </p>
-          {/* Subtle arrow indicator on hover */}
-          <div className="flex items-center justify-center text-brand-green opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-1 mt-auto">
+          {/* Always-visible quote cue (touch screens have no hover); nudges on hover */}
+          <div className="flex items-center justify-center text-brand-green transition-all duration-300 group-hover:translate-x-1 mt-auto">
             <span className="text-sm font-medium mr-2">Get a quote</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
           </div>
@@ -143,6 +143,9 @@ export default function ServicesPage() {
           </h1>
           <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto font-light leading-relaxed">
             Discover our comprehensive range of construction services, designed to bring your vision to life with quality and precision.
+          </p>
+          <p className="mt-4 text-sm md:text-base text-white/80 font-medium">
+            Choose a service below to request a quote.
           </p>
         </motion.div>
       </section>
